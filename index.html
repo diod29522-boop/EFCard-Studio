@@ -281,8 +281,8 @@ $("m_small").onclick=()=>{S.mode="small";S.sel=0;sync();draw()};$("m_detail").on
 const pane=$("pane");
 $("tabs").onclick=e=>{const t=e.target.dataset.t;if(t!=null){tab=+t;render()}};
 pane.addEventListener("click",e=>{const d=(e.target.closest("[data-pick],button,[data-sp]")||e.target).dataset||{};
- if(d.stm){S.all=d.stm=="all";push();render();return}
- if(d.skm){skMode=d.skm;try{localStorage.setItem("efc_skmode",skMode)}catch(_){}render();return}
+ if(d.stm){S.all=d.stm=="all";(S.all?STATS.map(s=>s[0]):(REC_ST[POS[S.pos]]||[])).forEach(id=>S.ab[id]=99);push();syncOvr();render();draw();return}
+ if(d.skm){skMode=d.skm;try{localStorage.setItem("efc_skmode",skMode)}catch(_){}S.skills=(skMode=="all"?Object.keys(SK).filter(k=>(SK[k].t||"skill")=="skill"):(REC_SK[POS[S.pos]]||[]).filter(i=>SK[i]&&(SK[i].t||"skill")=="skill")).map(Number).sort((a,b)=>a-b);push();render();draw();return}
  if(d.pick){const[k,v]=d.pick.split("|");if(k=="club")S.club=+v;else{const iso=v;if(NATID[iso]==null){const id=prompt(T("nat")+" ID ("+natName(iso)+")","");if(!id)return;NATID[iso]=+id;sv("efc_natid",NATID)}S.nat=+NATID[iso]}push();syncOvr();render();draw();return}
  if(d.ct){S.ctype=d.ct;push();sync();draw()}
  if(d.l!=null){S.sel=+d.l;render()}
