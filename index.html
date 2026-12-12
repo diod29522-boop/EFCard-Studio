@@ -317,4 +317,5 @@ $("bexp").onclick=()=>{tab=4;render()};
 document.documentElement.dataset.th=localStorage.getItem("efc_th")||"dark";
 try{const a=localStorage.getItem("efc_auto");if(a){S=Object.assign(blank(),JSON.parse(a));loadImgs()}}catch(e){}
 push();applyStaticLang();draw();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
